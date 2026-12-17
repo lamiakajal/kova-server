@@ -118,14 +118,42 @@ src/
 - Successful responses: `{ "success": true, "data": ... }`
 - Failed responses: `{ "success": false, "error": { "code", "message", "details" } }`
 
+## API reference
+
+All routes are prefixed with `/api/v1`.
+
+| Method | Route                | Access        | Description                                         |
+| ------ | -------------------- | ------------- | --------------------------------------------------- |
+| GET    | `/health`            | Public        | Service and database status                         |
+| GET    | `/auth/me`           | Authenticated | The current account                                 |
+| GET    | `/categories`        | Public        | Active categories with live listing counts          |
+| GET    | `/categories/:slug`  | Public        | A single category                                   |
+| GET    | `/listings`          | Public        | Search, filter, sort and paginate approved listings |
+| GET    | `/listings/featured` | Public        | Featured approved listings                          |
+| GET    | `/listings/:id`      | Public        | Listing details with seller info, counts a view     |
+
+### Listing query parameters
+
+| Parameter              | Description                                               |
+| ---------------------- | --------------------------------------------------------- |
+| `search`               | Words that must appear in the title or description        |
+| `category`             | Category slug                                             |
+| `minPrice`, `maxPrice` | Inclusive price range                                     |
+| `condition`            | Comma separated: `new`, `like-new`, `used`, `refurbished` |
+| `location`             | Partial, case-insensitive match                           |
+| `sort`                 | `newest` (default), `price_asc`, `price_desc`, `popular`  |
+| `page`, `limit`        | Pagination (`limit` defaults to 12, maximum 48)           |
+
+Filtering, sorting and pagination run in MongoDB through an aggregation pipeline, never on the client.
+
 ## Roadmap
 
 | Phase | Scope                                              | Status      |
 | ----- | -------------------------------------------------- | ----------- |
 | 0     | Repository, tooling and CI                         | Done        |
 | 1     | Server foundation: errors, database, health check  | Done        |
-| 2     | JWT verification and role-based middleware         | In progress |
-| 3     | Categories and listings with search and pagination | Planned     |
+| 2     | JWT verification and role-based middleware         | Done        |
+| 3     | Categories and listings with search and pagination | In progress |
 | 4     | Seller applications and approvals                  | Planned     |
 | 5     | Orders, Stripe checkout and webhooks               | Planned     |
 | 6     | Analytics, reviews, wishlist and notifications     | Planned     |
