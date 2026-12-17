@@ -13,10 +13,12 @@ const envSchema = z.object({
   MONGODB_URI: z.string().min(1, 'MONGODB_URI is required'),
   MONGODB_DB_NAME: z.string().min(1).default('kova'),
 
+  // JWT verification against the client's Better Auth JWKS endpoint.
+  JWKS_URL: z.url(),
+  JWT_ISSUER: z.string().min(1, 'JWT_ISSUER is required'),
+  JWT_AUDIENCE: z.string().min(1, 'JWT_AUDIENCE is required'),
+
   // Provided as the related features are introduced.
-  JWKS_URL: optionalString,
-  JWT_ISSUER: optionalString,
-  JWT_AUDIENCE: optionalString,
   STRIPE_SECRET_KEY: optionalString,
   STRIPE_WEBHOOK_SECRET: optionalString,
   GEMINI_API_KEY: optionalString,
