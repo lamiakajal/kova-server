@@ -1,0 +1,152 @@
+<div align="center">
+
+# Kova Server
+
+**REST API for Kova, a global marketplace for pre-owned goods.**
+
+![Node.js](https://img.shields.io/badge/Node.js-22-339933?logo=node.js&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
+![Express](https://img.shields.io/badge/Express-5-000000?logo=express&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-47A248?logo=mongodb&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-8C6239)
+
+[Client repository](https://github.com/lamiakajal/kova-client) · [Report a bug](https://github.com/lamiakajal/kova-server/issues/new?template=bug_report.yml)
+
+</div>
+
+## Overview
+
+Kova connects buyers and verified sellers of pre-owned goods anywhere in the world. This
+repository contains the backend: a modular Express and TypeScript API backed by MongoDB.
+It handles authorisation, listings, orders, payments, analytics and the AI shopping concierge,
+and is consumed by [kova-client](https://github.com/lamiakajal/kova-client).
+
+## Features
+
+- Role-based access control for admins, buyers and sellers
+- JWT verification against the client's JWKS endpoint
+- Moderated listings with search, filtering, sorting and pagination
+- Stripe Checkout with server-side payment verification and webhooks
+- MongoDB aggregation pipelines for platform, seller and buyer analytics
+- AI shopping concierge powered by Google Gemini, grounded in real listing data
+- Strict input validation with Zod and consistent error responses
+
+> Features are delivered phase by phase; see the [roadmap](#roadmap) for current status.
+
+## Tech stack
+
+| Area       | Technology                                       |
+| ---------- | ------------------------------------------------ |
+| Runtime    | Node.js 22, Express 5                            |
+| Language   | TypeScript (strict)                              |
+| Database   | MongoDB Atlas, official `mongodb` driver         |
+| Validation | Zod                                              |
+| Security   | Helmet, CORS allow-list, JWT verification (jose) |
+| Payments   | Stripe                                           |
+| AI         | Google Gemini API                                |
+| Tooling    | ESLint, Prettier, GitHub Actions                 |
+
+## Getting started
+
+### Prerequisites
+
+- Node.js 20 or newer
+- A MongoDB Atlas cluster (or a local MongoDB instance)
+
+### Installation
+
+```bash
+git clone https://github.com/lamiakajal/kova-server.git
+cd kova-server
+npm install
+cp .env.example .env
+```
+
+Fill in `.env` with your own values, then start the development server:
+
+```bash
+npm run dev
+```
+
+The API runs on `http://localhost:5000`. Check it with:
+
+```bash
+curl http://localhost:5000/api/v1/health
+```
+
+## Environment variables
+
+| Variable                                     | Required | Description                                    |
+| -------------------------------------------- | -------- | ---------------------------------------------- |
+| `NODE_ENV`                                   | No       | `development`, `test` or `production`          |
+| `PORT`                                       | No       | Port to listen on (default `5000`)             |
+| `CLIENT_URL`                                 | Yes      | Client origin allowed by CORS                  |
+| `MONGODB_URI`                                | Yes      | MongoDB connection string                      |
+| `MONGODB_DB_NAME`                            | No       | Database name (default `kova`)                 |
+| `JWKS_URL`, `JWT_ISSUER`, `JWT_AUDIENCE`     | Later    | JWT verification settings                      |
+| `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` | Later    | Stripe credentials                             |
+| `GEMINI_API_KEY`                             | Later    | Google Gemini API key                          |
+| `CLOUDINARY_*`                               | Later    | Cloudinary credentials for signed image upload |
+
+## Scripts
+
+| Script              | Description                       |
+| ------------------- | --------------------------------- |
+| `npm run dev`       | Start the server with hot reload  |
+| `npm run build`     | Compile TypeScript to `dist/`     |
+| `npm start`         | Run the compiled server           |
+| `npm run lint`      | Lint the codebase                 |
+| `npm run typecheck` | Type-check without emitting files |
+| `npm run format`    | Format the codebase with Prettier |
+
+## Project structure
+
+```
+src/
+├── config/        Environment validation and database connection
+├── middlewares/   Error handling and request guards
+├── modules/       Feature modules (routes, controllers, services)
+├── routes/        Central API router
+├── utils/         Shared helpers
+├── app.ts         Express application factory
+└── server.ts      Process entry point
+```
+
+## API conventions
+
+- Base path: `/api/v1`
+- Successful responses: `{ "success": true, "data": ... }`
+- Failed responses: `{ "success": false, "error": { "code", "message", "details" } }`
+
+## Roadmap
+
+| Phase | Scope                                              | Status      |
+| ----- | -------------------------------------------------- | ----------- |
+| 0     | Repository, tooling and CI                         | In progress |
+| 1     | Server foundation: errors, database, health check  | In progress |
+| 2     | JWT verification and role-based middleware         | Planned     |
+| 3     | Categories and listings with search and pagination | Planned     |
+| 4     | Seller applications and approvals                  | Planned     |
+| 5     | Orders, Stripe checkout and webhooks               | Planned     |
+| 6     | Analytics, reviews, wishlist and notifications     | Planned     |
+| 7     | Gemini shopping concierge                          | Planned     |
+
+## Development approach
+
+This project was planned and developed with the assistance of AI tools. Every change is
+reviewed, tested and owned by the maintainer, and goes through the same pull request and CI
+process as any other contribution.
+
+## Contributing
+
+Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) and the
+[Code of Conduct](CODE_OF_CONDUCT.md) first. To report a vulnerability, see
+[SECURITY.md](SECURITY.md).
+
+## License
+
+Released under the [MIT License](LICENSE).
+
+## Author
+
+**Lamia Kajal** · [GitHub](https://github.com/lamiakajal) · [lamiakajal@gmail.com](mailto:lamiakajal@gmail.com)
