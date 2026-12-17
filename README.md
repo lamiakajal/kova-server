@@ -83,7 +83,7 @@ curl http://localhost:5000/api/v1/health
 | `CLIENT_URL`                                 | Yes      | Client origin allowed by CORS                  |
 | `MONGODB_URI`                                | Yes      | MongoDB connection string                      |
 | `MONGODB_DB_NAME`                            | No       | Database name (default `kova`)                 |
-| `JWKS_URL`, `JWT_ISSUER`, `JWT_AUDIENCE`     | Later    | JWT verification settings                      |
+| `JWKS_URL`, `JWT_ISSUER`, `JWT_AUDIENCE`     | Yes      | JWT verification settings                      |
 | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` | Later    | Stripe credentials                             |
 | `GEMINI_API_KEY`                             | Later    | Google Gemini API key                          |
 | `CLOUDINARY_*`                               | Later    | Cloudinary credentials for signed image upload |
@@ -122,9 +122,9 @@ src/
 
 | Phase | Scope                                              | Status      |
 | ----- | -------------------------------------------------- | ----------- |
-| 0     | Repository, tooling and CI                         | In progress |
-| 1     | Server foundation: errors, database, health check  | In progress |
-| 2     | JWT verification and role-based middleware         | Planned     |
+| 0     | Repository, tooling and CI                         | Done        |
+| 1     | Server foundation: errors, database, health check  | Done        |
+| 2     | JWT verification and role-based middleware         | In progress |
 | 3     | Categories and listings with search and pagination | Planned     |
 | 4     | Seller applications and approvals                  | Planned     |
 | 5     | Orders, Stripe checkout and webhooks               | Planned     |
