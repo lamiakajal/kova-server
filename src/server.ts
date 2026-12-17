@@ -2,9 +2,11 @@ import type { Server } from 'node:http';
 import { createApp } from './app.js';
 import { connectDatabase, disconnectDatabase } from './config/database.js';
 import { env } from './config/env.js';
+import { ensureIndexes } from './config/indexes.js';
 
 async function bootstrap() {
   await connectDatabase();
+  await ensureIndexes();
   console.info('Connected to MongoDB');
 
   const app = createApp();
