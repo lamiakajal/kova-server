@@ -158,6 +158,17 @@ All routes are prefixed with `/api/v1`.
 | GET    | `/admin/orders`                  | Admin           | All orders with filters and search                  |
 | POST   | `/admin/orders/:id/refund`       | Admin           | Refund an order through Stripe                      |
 | POST   | `/payments/webhook`              | Stripe          | Signed payment events                               |
+| POST   | `/reviews`                       | User, Seller    | Review a delivered order (once per order)           |
+| GET    | `/reviews/mine`                  | User, Seller    | Reviews the account has written                     |
+| GET    | `/reviews/seller/:id`            | Public          | A seller's reviews (reviewer names shortened)       |
+| GET    | `/reviews/testimonials`          | Public          | Recent positive reviews for the home page           |
+| GET    | `/admin/reviews`                 | Admin           | All reviews                                         |
+| DELETE | `/admin/reviews/:id`             | Admin           | Remove an abusive review                            |
+| GET    | `/wishlist`                      | User, Seller    | Saved listings                                      |
+| GET    | `/wishlist/ids`                  | User, Seller    | Saved listing ids                                   |
+| PUT    | `/wishlist/:listingId`           | User, Seller    | Save a listing                                      |
+| DELETE | `/wishlist/:listingId`           | User, Seller    | Remove a saved listing                              |
+| GET    | `/dashboard/buyer`               | User, Seller    | Buyer overview totals and recent activity           |
 
 ### Listing query parameters
 
@@ -196,8 +207,8 @@ Copy the `whsec_...` value it prints into `STRIPE_WEBHOOK_SECRET`.
 | 2     | JWT verification and role-based middleware         | Done        |
 | 3     | Categories and listings with search and pagination | Done        |
 | 4     | Seller applications and approvals                  | Done        |
-| 5     | Orders, Stripe checkout and webhooks               | In progress |
-| 6     | Analytics, reviews, wishlist and notifications     | Planned     |
+| 5     | Orders, Stripe checkout and webhooks               | Done        |
+| 6     | Analytics, reviews, wishlist and notifications     | In progress |
 | 7     | Gemini shopping concierge                          | Planned     |
 
 ## Development approach

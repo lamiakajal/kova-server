@@ -46,6 +46,7 @@ export interface OrderDto {
   shippingAddress: ShippingAddress | null;
   payment: { transactionId: string; method: string | null } | null;
   timeline: { status: string; label: string; at: string }[];
+  review: { rating: number; comment: string; createdAt: string } | null;
   createdAt: string;
   updatedAt: string;
 }
