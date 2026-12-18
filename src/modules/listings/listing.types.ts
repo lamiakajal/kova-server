@@ -3,7 +3,14 @@ import type { ObjectId } from 'mongodb';
 export const listingConditions = ['new', 'like-new', 'used', 'refurbished'] as const;
 export type ListingCondition = (typeof listingConditions)[number];
 
-export const listingStatuses = ['pending', 'approved', 'rejected', 'sold', 'active'] as const;
+export const listingStatuses = [
+  'pending',
+  'approved',
+  'rejected',
+  'sold',
+  'active',
+  'removed',
+] as const;
 export type ListingStatus = (typeof listingStatuses)[number];
 
 /** Statuses that are visible on the public marketplace. */
@@ -37,6 +44,7 @@ export interface ListingDto {
   status: ListingStatus;
   isFeatured: boolean;
   views: number;
+  rejectionReason: string | null;
   createdAt: string;
   category: { id: string; name: string; slug: string } | null;
   seller: {

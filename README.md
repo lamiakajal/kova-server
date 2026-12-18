@@ -122,15 +122,31 @@ src/
 
 All routes are prefixed with `/api/v1`.
 
-| Method | Route                | Access        | Description                                         |
-| ------ | -------------------- | ------------- | --------------------------------------------------- |
-| GET    | `/health`            | Public        | Service and database status                         |
-| GET    | `/auth/me`           | Authenticated | The current account                                 |
-| GET    | `/categories`        | Public        | Active categories with live listing counts          |
-| GET    | `/categories/:slug`  | Public        | A single category                                   |
-| GET    | `/listings`          | Public        | Search, filter, sort and paginate approved listings |
-| GET    | `/listings/featured` | Public        | Featured approved listings                          |
-| GET    | `/listings/:id`      | Public        | Listing details with seller info, counts a view     |
+| Method | Route                            | Access          | Description                                         |
+| ------ | -------------------------------- | --------------- | --------------------------------------------------- |
+| GET    | `/health`                        | Public          | Service and database status                         |
+| GET    | `/auth/me`                       | Authenticated   | The current account                                 |
+| GET    | `/categories`                    | Public          | Active categories with live listing counts          |
+| GET    | `/categories/:slug`              | Public          | A single category                                   |
+| GET    | `/listings`                      | Public          | Search, filter, sort and paginate approved listings |
+| GET    | `/listings/featured`             | Public          | Featured approved listings                          |
+| GET    | `/listings/:id`                  | Public          | Listing details with seller info, counts a view     |
+| POST   | `/uploads/sign`                  | Authenticated   | Signed Cloudinary upload parameters                 |
+| GET    | `/notifications`                 | Authenticated   | The current account's notifications                 |
+| PATCH  | `/notifications/read-all`        | Authenticated   | Mark every notification as read                     |
+| PATCH  | `/notifications/:id/read`        | Authenticated   | Mark one notification as read                       |
+| POST   | `/seller-applications`           | User, Seller    | Apply to become a seller                            |
+| GET    | `/seller-applications/me`        | User, Seller    | Latest application and its status                   |
+| GET    | `/seller/listings`               | Approved seller | The seller's own listings                           |
+| POST   | `/seller/listings`               | Approved seller | Create a listing (starts as pending)                |
+| GET    | `/seller/listings/:id`           | Approved seller | One of the seller's listings                        |
+| PUT    | `/seller/listings/:id`           | Approved seller | Edit a listing (returns to pending review)          |
+| DELETE | `/seller/listings/:id`           | Approved seller | Delete, or archive when orders exist                |
+| GET    | `/admin/seller-applications`     | Admin           | Review queue with status counts                     |
+| PATCH  | `/admin/seller-applications/:id` | Admin           | Approve or reject an application                    |
+| GET    | `/admin/listings`                | Admin           | All listings with search, filter and sort           |
+| PATCH  | `/admin/listings/:id/status`     | Admin           | Approve or reject a listing                         |
+| PATCH  | `/admin/listings/:id/featured`   | Admin           | Feature or unfeature a listing                      |
 
 ### Listing query parameters
 
@@ -153,8 +169,8 @@ Filtering, sorting and pagination run in MongoDB through an aggregation pipeline
 | 0     | Repository, tooling and CI                         | Done        |
 | 1     | Server foundation: errors, database, health check  | Done        |
 | 2     | JWT verification and role-based middleware         | Done        |
-| 3     | Categories and listings with search and pagination | In progress |
-| 4     | Seller applications and approvals                  | Planned     |
+| 3     | Categories and listings with search and pagination | Done        |
+| 4     | Seller applications and approvals                  | In progress |
 | 5     | Orders, Stripe checkout and webhooks               | Planned     |
 | 6     | Analytics, reviews, wishlist and notifications     | Planned     |
 | 7     | Gemini shopping concierge                          | Planned     |

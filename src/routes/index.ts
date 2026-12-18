@@ -3,6 +3,16 @@ import { authRouter } from '../modules/auth/auth.routes.js';
 import { categoryRouter } from '../modules/categories/category.routes.js';
 import { healthRouter } from '../modules/health/health.routes.js';
 import { listingRouter } from '../modules/listings/listing.routes.js';
+import {
+  adminListingRouter,
+  sellerListingRouter,
+} from '../modules/listings/listing.manage.routes.js';
+import { notificationRouter } from '../modules/notifications/notification.routes.js';
+import {
+  adminApplicationRouter,
+  sellerApplicationRouter,
+} from '../modules/seller-applications/application.routes.js';
+import { uploadRouter } from '../modules/uploads/upload.routes.js';
 
 export const apiRouter = Router();
 
@@ -10,3 +20,9 @@ apiRouter.use('/health', healthRouter);
 apiRouter.use('/auth', authRouter);
 apiRouter.use('/categories', categoryRouter);
 apiRouter.use('/listings', listingRouter);
+apiRouter.use('/uploads', uploadRouter);
+apiRouter.use('/notifications', notificationRouter);
+apiRouter.use('/seller-applications', sellerApplicationRouter);
+apiRouter.use('/seller/listings', sellerListingRouter);
+apiRouter.use('/admin/seller-applications', adminApplicationRouter);
+apiRouter.use('/admin/listings', adminListingRouter);
