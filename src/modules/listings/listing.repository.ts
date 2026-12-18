@@ -11,7 +11,7 @@ import {
 const listings = () => getDatabase().collection('listings');
 
 /** Joins category and public seller details, and shapes the response. */
-const detailStages: Document[] = [
+export const detailStages: Document[] = [
   {
     $lookup: {
       from: 'categories',
@@ -43,6 +43,7 @@ const detailStages: Document[] = [
       status: 1,
       isFeatured: 1,
       views: 1,
+      rejectionReason: { $ifNull: ['$rejectionReason', null] },
       createdAt: 1,
       category: {
         $cond: [
