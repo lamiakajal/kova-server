@@ -54,6 +54,7 @@ export interface ListingDto {
     image: string | null;
     verified: boolean;
     memberSince: string | null;
+    rating?: { average: number | null; count: number };
   } | null;
 }
 

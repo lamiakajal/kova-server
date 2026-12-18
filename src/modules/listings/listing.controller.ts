@@ -1,5 +1,7 @@
 import type { Request, Response } from 'express';
 import { AppError } from '../../utils/app-error.js';
+import { toObjectId } from '../../utils/object-id.js';
+import { getSellerRating } from '../reviews/review.repository.js';
 import {
   featuredQuerySchema,
   listListingsQuerySchema,
@@ -34,5 +36,9 @@ export async function getListing(req: Request, res: Response) {
 
   await incrementListingViews(id);
 
-  res.json({ success: true, data: { ...listing, views: listing.views + 1 } });
+  const seller = listing.seller
+    ? { ...listing.seller, rating: await getSellerRating(toObjectId(listing.seller.id)) }
+    : null;
+
+  res.json({ success: true, data: { ...listing, seller, views: listing.views + 1 } });
 }
