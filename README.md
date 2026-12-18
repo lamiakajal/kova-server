@@ -147,6 +147,17 @@ All routes are prefixed with `/api/v1`.
 | GET    | `/admin/listings`                | Admin           | All listings with search, filter and sort           |
 | PATCH  | `/admin/listings/:id/status`     | Admin           | Approve or reject a listing                         |
 | PATCH  | `/admin/listings/:id/featured`   | Admin           | Feature or unfeature a listing                      |
+| POST   | `/orders/checkout`               | User, Seller    | Create an order and a Stripe Checkout session       |
+| GET    | `/orders`                        | User, Seller    | Orders the account has placed                       |
+| GET    | `/orders/:id`                    | Participants    | One order (buyer, its seller, or an admin)          |
+| POST   | `/orders/:id/confirm`            | User, Seller    | Verify the payment with Stripe after checkout       |
+| POST   | `/orders/:id/deliver`            | User, Seller    | Buyer confirms delivery                             |
+| POST   | `/orders/:id/cancel`             | User, Seller    | Cancel an unpaid order                              |
+| GET    | `/seller/orders`                 | Approved seller | Paid orders for the seller's listings               |
+| POST   | `/seller/orders/:id/ship`        | Approved seller | Mark an order as shipped                            |
+| GET    | `/admin/orders`                  | Admin           | All orders with filters and search                  |
+| POST   | `/admin/orders/:id/refund`       | Admin           | Refund an order through Stripe                      |
+| POST   | `/payments/webhook`              | Stripe          | Signed payment events                               |
 
 ### Listing query parameters
 
@@ -162,6 +173,20 @@ All routes are prefixed with `/api/v1`.
 
 Filtering, sorting and pagination run in MongoDB through an aggregation pipeline, never on the client.
 
+## Payments
+
+Checkout uses Stripe Checkout in test mode. The order amount is always read from the database, a Checkout Session
+is created for it, and the order only becomes `paid` after the server verifies the session with Stripe, either
+through the signed webhook or through `/orders/:id/confirm`. Duplicate payments are refunded automatically.
+
+To receive webhooks locally, install the Stripe CLI and run:
+
+```bash
+stripe listen --forward-to localhost:5000/api/v1/payments/webhook
+```
+
+Copy the `whsec_...` value it prints into `STRIPE_WEBHOOK_SECRET`.
+
 ## Roadmap
 
 | Phase | Scope                                              | Status      |
@@ -170,8 +195,8 @@ Filtering, sorting and pagination run in MongoDB through an aggregation pipeline
 | 1     | Server foundation: errors, database, health check  | Done        |
 | 2     | JWT verification and role-based middleware         | Done        |
 | 3     | Categories and listings with search and pagination | Done        |
-| 4     | Seller applications and approvals                  | In progress |
-| 5     | Orders, Stripe checkout and webhooks               | Planned     |
+| 4     | Seller applications and approvals                  | Done        |
+| 5     | Orders, Stripe checkout and webhooks               | In progress |
 | 6     | Analytics, reviews, wishlist and notifications     | Planned     |
 | 7     | Gemini shopping concierge                          | Planned     |
 
