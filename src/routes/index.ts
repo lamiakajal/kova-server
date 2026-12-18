@@ -7,6 +7,11 @@ import {
   adminListingRouter,
   sellerListingRouter,
 } from '../modules/listings/listing.manage.routes.js';
+import {
+  adminOrderRouter,
+  orderRouter,
+  sellerOrderRouter,
+} from '../modules/orders/order.routes.js';
 import { notificationRouter } from '../modules/notifications/notification.routes.js';
 import {
   adminApplicationRouter,
@@ -26,3 +31,6 @@ apiRouter.use('/seller-applications', sellerApplicationRouter);
 apiRouter.use('/seller/listings', sellerListingRouter);
 apiRouter.use('/admin/seller-applications', adminApplicationRouter);
 apiRouter.use('/admin/listings', adminListingRouter);
+apiRouter.use('/orders', orderRouter);
+apiRouter.use('/seller/orders', sellerOrderRouter);
+apiRouter.use('/admin/orders', adminOrderRouter);
