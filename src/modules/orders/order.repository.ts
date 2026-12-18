@@ -14,6 +14,7 @@ const orderStages: Document[] = [
   { $lookup: { from: 'users', localField: 'sellerId', foreignField: '_id', as: 'seller' } },
   { $unwind: { path: '$seller', preserveNullAndEmptyArrays: true } },
   { $lookup: { from: 'payments', localField: '_id', foreignField: 'orderId', as: 'payments' } },
+  { $lookup: { from: 'reviews', localField: '_id', foreignField: 'orderId', as: 'reviews' } },
   {
     $project: {
       _id: 0,
@@ -66,6 +67,22 @@ const orderStages: Document[] = [
         },
       },
       timeline: { $ifNull: ['$timeline', []] },
+      review: {
+        $let: {
+          vars: { first: { $arrayElemAt: ['$reviews', 0] } },
+          in: {
+            $cond: [
+              { $ifNull: ['$$first._id', false] },
+              {
+                rating: '$$first.rating',
+                comment: '$$first.comment',
+                createdAt: '$$first.createdAt',
+              },
+              null,
+            ],
+          },
+        },
+      },
     },
   },
 ];
