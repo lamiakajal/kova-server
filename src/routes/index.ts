@@ -12,12 +12,15 @@ import {
   orderRouter,
   sellerOrderRouter,
 } from '../modules/orders/order.routes.js';
+import { dashboardRouter } from '../modules/dashboard/dashboard.routes.js';
 import { notificationRouter } from '../modules/notifications/notification.routes.js';
 import {
   adminApplicationRouter,
   sellerApplicationRouter,
 } from '../modules/seller-applications/application.routes.js';
+import { adminReviewRouter, reviewRouter } from '../modules/reviews/review.routes.js';
 import { uploadRouter } from '../modules/uploads/upload.routes.js';
+import { wishlistRouter } from '../modules/wishlist/wishlist.routes.js';
 
 export const apiRouter = Router();
 
@@ -34,3 +37,7 @@ apiRouter.use('/admin/listings', adminListingRouter);
 apiRouter.use('/orders', orderRouter);
 apiRouter.use('/seller/orders', sellerOrderRouter);
 apiRouter.use('/admin/orders', adminOrderRouter);
+apiRouter.use('/reviews', reviewRouter);
+apiRouter.use('/admin/reviews', adminReviewRouter);
+apiRouter.use('/wishlist', wishlistRouter);
+apiRouter.use('/dashboard', dashboardRouter);
