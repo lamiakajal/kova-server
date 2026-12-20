@@ -5,13 +5,14 @@ import { env } from '../../config/env.js';
 import { AppError } from '../../utils/app-error.js';
 
 const signSchema = z.object({
-  purpose: z.enum(['listing', 'avatar', 'document']),
+  purpose: z.enum(['listing', 'avatar', 'document', 'category']),
 });
 
 const folders = {
   listing: 'kova/listings',
   avatar: 'kova/avatars',
   document: 'kova/documents',
+  category: 'kova/categories',
 } as const;
 
 /**
@@ -26,6 +27,9 @@ export function signUpload(req: Request, res: Response) {
 
   if (purpose === 'listing' && !(auth.role === 'seller' && auth.sellerStatus === 'approved')) {
     throw AppError.forbidden('Only approved sellers can upload listing images');
+  }
+  if (purpose === 'category' && auth.role !== 'admin') {
+    throw AppError.forbidden('Only administrators can upload category images');
   }
   if (purpose === 'document' && auth.role === 'admin') {
     throw AppError.forbidden();
