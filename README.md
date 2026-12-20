@@ -169,6 +169,18 @@ All routes are prefixed with `/api/v1`.
 | PUT    | `/wishlist/:listingId`           | User, Seller    | Save a listing                                      |
 | DELETE | `/wishlist/:listingId`           | User, Seller    | Remove a saved listing                              |
 | GET    | `/dashboard/buyer`               | User, Seller    | Buyer overview totals and recent activity           |
+| GET    | `/dashboard/seller`              | Approved seller | Seller overview: totals and monthly trends          |
+| GET    | `/dashboard/admin`               | Admin           | Platform overview built with aggregation pipelines  |
+| GET    | `/admin/users`                   | Admin           | Accounts with search, role and ban filters          |
+| GET    | `/admin/users/:id`               | Admin           | Account details with recent orders                  |
+| PATCH  | `/admin/users/:id/ban`           | Admin           | Ban or restore an account                           |
+| POST   | `/admin/users/:id/promote`       | Admin           | Make a user a seller                                |
+| GET    | `/admin/categories`              | Admin           | All categories with listing counts                  |
+| POST   | `/admin/categories`              | Admin           | Create a category                                   |
+| PUT    | `/admin/categories/:id`          | Admin           | Update a category                                   |
+| DELETE | `/admin/categories/:id`          | Admin           | Delete a category with no listings                  |
+| GET    | `/admin/transactions`            | Admin           | All payments with revenue totals                    |
+| GET    | `/payments/mine`                 | User, Seller    | Own payment history (`as=buyer` or `as=seller`)     |
 
 ### Listing query parameters
 
@@ -200,16 +212,16 @@ Copy the `whsec_...` value it prints into `STRIPE_WEBHOOK_SECRET`.
 
 ## Roadmap
 
-| Phase | Scope                                              | Status      |
-| ----- | -------------------------------------------------- | ----------- |
-| 0     | Repository, tooling and CI                         | Done        |
-| 1     | Server foundation: errors, database, health check  | Done        |
-| 2     | JWT verification and role-based middleware         | Done        |
-| 3     | Categories and listings with search and pagination | Done        |
-| 4     | Seller applications and approvals                  | Done        |
-| 5     | Orders, Stripe checkout and webhooks               | Done        |
-| 6     | Analytics, reviews, wishlist and notifications     | In progress |
-| 7     | Gemini shopping concierge                          | Planned     |
+| Phase | Scope                                              | Status  |
+| ----- | -------------------------------------------------- | ------- |
+| 0     | Repository, tooling and CI                         | Done    |
+| 1     | Server foundation: errors, database, health check  | Done    |
+| 2     | JWT verification and role-based middleware         | Done    |
+| 3     | Categories and listings with search and pagination | Done    |
+| 4     | Seller applications and approvals                  | Done    |
+| 5     | Orders, Stripe checkout and webhooks               | Done    |
+| 6     | Analytics, reviews, wishlist and notifications     | Done    |
+| 7     | Gemini shopping concierge                          | Planned |
 
 ## Development approach
 
