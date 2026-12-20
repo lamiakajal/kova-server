@@ -10,6 +10,7 @@ export const listingStatuses = [
   'sold',
   'active',
   'removed',
+  'suspended',
 ] as const;
 export type ListingStatus = (typeof listingStatuses)[number];
 
