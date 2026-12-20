@@ -181,6 +181,7 @@ All routes are prefixed with `/api/v1`.
 | DELETE | `/admin/categories/:id`          | Admin           | Delete a category with no listings                  |
 | GET    | `/admin/transactions`            | Admin           | All payments with revenue totals                    |
 | GET    | `/payments/mine`                 | User, Seller    | Own payment history (`as=buyer` or `as=seller`)     |
+| POST   | `/concierge/chat`                | Public          | AI shopping assistant grounded in live listings     |
 
 ### Listing query parameters
 
@@ -210,18 +211,28 @@ stripe listen --forward-to localhost:5000/api/v1/payments/webhook
 
 Copy the `whsec_...` value it prints into `STRIPE_WEBHOOK_SECRET`.
 
+## AI concierge
+
+`POST /api/v1/concierge/chat` powers the Kova Concierge. The browser never talks to the AI provider: the API key
+lives only in server environment variables. The model is given two tools, `search_listings` and `list_categories`,
+which run the same validated MongoDB queries as the public search. It only receives safe listing fields (title, price,
+condition, location, category and a short description), and the chat shows listing cards taken straight from the
+database, so recommendations cannot be invented. The endpoint is rate limited.
+
+Set `GEMINI_API_KEY` (and optionally `GEMINI_MODEL`, default `gemini-2.5-flash`).
+
 ## Roadmap
 
-| Phase | Scope                                              | Status  |
-| ----- | -------------------------------------------------- | ------- |
-| 0     | Repository, tooling and CI                         | Done    |
-| 1     | Server foundation: errors, database, health check  | Done    |
-| 2     | JWT verification and role-based middleware         | Done    |
-| 3     | Categories and listings with search and pagination | Done    |
-| 4     | Seller applications and approvals                  | Done    |
-| 5     | Orders, Stripe checkout and webhooks               | Done    |
-| 6     | Analytics, reviews, wishlist and notifications     | Done    |
-| 7     | Gemini shopping concierge                          | Planned |
+| Phase | Scope                                              | Status |
+| ----- | -------------------------------------------------- | ------ |
+| 0     | Repository, tooling and CI                         | Done   |
+| 1     | Server foundation: errors, database, health check  | Done   |
+| 2     | JWT verification and role-based middleware         | Done   |
+| 3     | Categories and listings with search and pagination | Done   |
+| 4     | Seller applications and approvals                  | Done   |
+| 5     | Orders, Stripe checkout and webhooks               | Done   |
+| 6     | Analytics, reviews, wishlist and notifications     | Done   |
+| 7     | Gemini shopping concierge                          | Done   |
 
 ## Development approach
 
