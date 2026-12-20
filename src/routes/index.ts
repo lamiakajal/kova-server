@@ -1,5 +1,7 @@
 import { Router } from 'express';
+import { adminUserRouter } from '../modules/admin/admin-user.routes.js';
 import { authRouter } from '../modules/auth/auth.routes.js';
+import { adminCategoryRouter } from '../modules/categories/category.admin.js';
 import { categoryRouter } from '../modules/categories/category.routes.js';
 import { healthRouter } from '../modules/health/health.routes.js';
 import { listingRouter } from '../modules/listings/listing.routes.js';
@@ -19,6 +21,10 @@ import {
   sellerApplicationRouter,
 } from '../modules/seller-applications/application.routes.js';
 import { adminReviewRouter, reviewRouter } from '../modules/reviews/review.routes.js';
+import {
+  adminTransactionRouter,
+  paymentHistoryRouter,
+} from '../modules/payments/payment.history.js';
 import { uploadRouter } from '../modules/uploads/upload.routes.js';
 import { wishlistRouter } from '../modules/wishlist/wishlist.routes.js';
 
@@ -41,3 +47,7 @@ apiRouter.use('/reviews', reviewRouter);
 apiRouter.use('/admin/reviews', adminReviewRouter);
 apiRouter.use('/wishlist', wishlistRouter);
 apiRouter.use('/dashboard', dashboardRouter);
+apiRouter.use('/admin/users', adminUserRouter);
+apiRouter.use('/admin/categories', adminCategoryRouter);
+apiRouter.use('/admin/transactions', adminTransactionRouter);
+apiRouter.use('/payments', paymentHistoryRouter);
