@@ -14,6 +14,7 @@ import {
   orderRouter,
   sellerOrderRouter,
 } from '../modules/orders/order.routes.js';
+import { conciergeRouter } from '../modules/concierge/concierge.routes.js';
 import { dashboardRouter } from '../modules/dashboard/dashboard.routes.js';
 import { notificationRouter } from '../modules/notifications/notification.routes.js';
 import {
@@ -47,6 +48,7 @@ apiRouter.use('/reviews', reviewRouter);
 apiRouter.use('/admin/reviews', adminReviewRouter);
 apiRouter.use('/wishlist', wishlistRouter);
 apiRouter.use('/dashboard', dashboardRouter);
+apiRouter.use('/concierge', conciergeRouter);
 apiRouter.use('/admin/users', adminUserRouter);
 apiRouter.use('/admin/categories', adminCategoryRouter);
 apiRouter.use('/admin/transactions', adminTransactionRouter);
