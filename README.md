@@ -182,6 +182,9 @@ All routes are prefixed with `/api/v1`.
 | GET    | `/admin/transactions`            | Admin           | All payments with revenue totals                    |
 | GET    | `/payments/mine`                 | User, Seller    | Own payment history (`as=buyer` or `as=seller`)     |
 | POST   | `/concierge/chat`                | Public          | AI shopping assistant grounded in live listings     |
+| POST   | `/contact`                       | Public          | Contact form (rate limited, honeypot protected)     |
+| GET    | `/admin/messages`                | Admin           | Contact inbox with unread count                     |
+| PATCH  | `/admin/messages/:id`            | Admin           | Mark a message as read or unread                    |
 
 ### Listing query parameters
 
