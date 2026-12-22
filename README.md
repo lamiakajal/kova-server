@@ -2,7 +2,7 @@
 
 # Kova Server
 
-**REST API for Kova, a global marketplace for pre-owned goods.**
+**REST API for Kova, a marketplace for pre-owned goods with verified sellers and secure payments.**
 
 ![Node.js](https://img.shields.io/badge/Node.js-22-339933?logo=node.js&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
@@ -10,7 +10,7 @@
 ![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-47A248?logo=mongodb&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-8C6239)
 
-[Client repository](https://github.com/lamiakajal/kova-client) · [Report a bug](https://github.com/lamiakajal/kova-server/issues/new?template=bug_report.yml)
+[Live API](https://kova-server-duqn.onrender.com/api/v1/health) · [Client repository](https://github.com/lamiakajal/kova-client) · [Report a bug](https://github.com/lamiakajal/kova-server/issues/new?template=bug_report.yml)
 
 </div>
 
@@ -21,17 +21,58 @@ repository contains the backend: a modular Express and TypeScript API backed by 
 It handles authorisation, listings, orders, payments, analytics and the AI shopping concierge,
 and is consumed by [kova-client](https://github.com/lamiakajal/kova-client).
 
-## Features
+## Live demo
 
-- Role-based access control for admins, buyers and sellers
+| Service           | URL                                              |
+| ----------------- | ------------------------------------------------ |
+| Website (Vercel)  | https://kova-lamiakajal-client.vercel.app        |
+| API (Render)      | https://kova-server-duqn.onrender.com/api/v1     |
+| Client repository | https://github.com/lamiakajal/kova-client        |
+| Server repository | https://github.com/lamiakajal/kova-server        |
+
+> **Render free tier:** the API sleeps after about 15 minutes without traffic and can take
+> around a minute to wake up. If the first request is slow, wait a moment and refresh.
+
+## Key features
+
+- Role-based access control for admins, buyers and sellers, with a pending state for new sellers
 - JWT verification against the client's JWKS endpoint
-- Moderated listings with search, filtering, sorting and pagination
-- Stripe Checkout with server-side payment verification and webhooks
+- Moderated listings with search, filtering, sorting and pagination run in MongoDB
+- Stripe Checkout with server-side payment verification and signed webhooks
+- Signed Cloudinary uploads for listing images, avatars and seller documents
+- Reviews (one per delivered order), wishlist and in-app notifications
 - MongoDB aggregation pipelines for platform, seller and buyer analytics
-- AI shopping concierge powered by Google Gemini, grounded in real listing data
+- Kova Concierge: Google Gemini with tool calling, grounded in real listing data
+- Contact form with a honeypot and rate limit, plus an admin inbox
 - Strict input validation with Zod and consistent error responses
 
-> Features are delivered phase by phase; see the [roadmap](#roadmap) for current status.
+## Screenshots
+
+| Home (light)                  | Home (dark)                  |
+| ----------------------------- | ---------------------------- |
+| _Screenshot coming soon_      | _Screenshot coming soon_     |
+
+| Listing details               | Checkout and receipt         |
+| ----------------------------- | ---------------------------- |
+| _Screenshot coming soon_      | _Screenshot coming soon_     |
+
+| Seller dashboard              | Admin dashboard              |
+| ----------------------------- | ---------------------------- |
+| _Screenshot coming soon_      | _Screenshot coming soon_     |
+
+<!-- Replace each placeholder with: ![Alt text](docs/screenshots/file-name.png) -->
+
+## Architecture
+
+```
+Client (Vercel) ──JWT──> Express API (Render) ──> MongoDB Atlas
+                              ├── Stripe (checkout, webhooks)
+                              ├── Cloudinary (signed uploads)
+                              └── Gemini (concierge)
+```
+
+Each feature is a module under `src/modules` with its own routes, controller, service and schema. Requests pass through
+Helmet, a CORS allow-list, rate limiters where needed, JWT verification and role checks before reaching a controller.
 
 ## Tech stack
 
@@ -43,6 +84,8 @@ and is consumed by [kova-client](https://github.com/lamiakajal/kova-client).
 | Validation | Zod                                              |
 | Security   | Helmet, CORS allow-list, JWT verification (jose) |
 | Payments   | Stripe                                           |
+| Media      | Cloudinary                                       |
+| Hosting    | Render (API), MongoDB Atlas (database)           |
 | AI         | Google Gemini API                                |
 | Tooling    | ESLint, Prettier, GitHub Actions                 |
 
@@ -76,6 +119,8 @@ curl http://localhost:5000/api/v1/health
 
 ## Environment variables
 
+Use placeholder values in `.env.example` and keep real secrets out of Git.
+
 | Variable                                     | Required | Description                                    |
 | -------------------------------------------- | -------- | ---------------------------------------------- |
 | `NODE_ENV`                                   | No       | `development`, `test` or `production`          |
@@ -84,9 +129,9 @@ curl http://localhost:5000/api/v1/health
 | `MONGODB_URI`                                | Yes      | MongoDB connection string                      |
 | `MONGODB_DB_NAME`                            | No       | Database name (default `kova`)                 |
 | `JWKS_URL`, `JWT_ISSUER`, `JWT_AUDIENCE`     | Yes      | JWT verification settings                      |
-| `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` | Later    | Stripe credentials                             |
-| `GEMINI_API_KEY`                             | Later    | Google Gemini API key                          |
-| `CLOUDINARY_*`                               | Later    | Cloudinary credentials for signed image upload |
+| `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` | Yes      | Stripe credentials (test mode)                 |
+| `GEMINI_API_KEY`, `GEMINI_MODEL`             | Yes      | Google Gemini key and optional model name      |
+| `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | Yes | Cloudinary credentials for signed uploads |
 
 ## Scripts
 
@@ -222,7 +267,7 @@ which run the same validated MongoDB queries as the public search. It only recei
 condition, location, category and a short description), and the chat shows listing cards taken straight from the
 database, so recommendations cannot be invented. The endpoint is rate limited.
 
-Set `GEMINI_API_KEY` (and optionally `GEMINI_MODEL`, default `gemini-2.5-flash`).
+Set `GEMINI_API_KEY` and, optionally, `GEMINI_MODEL`.
 
 ## Roadmap
 
@@ -236,6 +281,15 @@ Set `GEMINI_API_KEY` (and optionally `GEMINI_MODEL`, default `gemini-2.5-flash`)
 | 5     | Orders, Stripe checkout and webhooks               | Done   |
 | 6     | Analytics, reviews, wishlist and notifications     | Done   |
 | 7     | Gemini shopping concierge                          | Done   |
+| 8     | Admin tools, polish and hardening                  | Done   |
+| 9     | Contact inbox, receipts, SEO and accessibility     | Done   |
+| 10    | Deployment (Render, Vercel, Atlas)                 | Done   |
+
+## Testing status
+
+- Automated tests (85) run with `npm test` and pass
+- Type check and lint pass in CI
+- Payments, webhooks and all three roles were checked manually on the deployed site
 
 ## Development approach
 
@@ -255,4 +309,4 @@ Released under the [MIT License](LICENSE).
 
 ## Author
 
-**Lamia Kajal** · [GitHub](https://github.com/lamiakajal) · [lamiakajal@gmail.com](mailto:lamiakajal@gmail.com)
+**Lamia Kajal** · [GitHub](https://github.com/lamiakajal) · [LinkedIn](https://www.linkedin.com/in/lamiakajal) · [lamiakajal@gmail.com](mailto:lamiakajal@gmail.com)
