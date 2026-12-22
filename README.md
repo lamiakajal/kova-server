@@ -23,12 +23,12 @@ and is consumed by [kova-client](https://github.com/lamiakajal/kova-client).
 
 ## Live demo
 
-| Service           | URL                                              |
-| ----------------- | ------------------------------------------------ |
-| Website (Vercel)  | https://kova-lamiakajal-client.vercel.app        |
-| API (Render)      | https://kova-server-duqn.onrender.com/api/v1     |
-| Client repository | https://github.com/lamiakajal/kova-client        |
-| Server repository | https://github.com/lamiakajal/kova-server        |
+| Service           | URL                                          |
+| ----------------- | -------------------------------------------- |
+| Website (Vercel)  | https://kova-lamiakajal-client.vercel.app    |
+| API (Render)      | https://kova-server-duqn.onrender.com/api/v1 |
+| Client repository | https://github.com/lamiakajal/kova-client    |
+| Server repository | https://github.com/lamiakajal/kova-server    |
 
 > **Render free tier:** the API sleeps after about 15 minutes without traffic and can take
 > around a minute to wake up. If the first request is slow, wait a moment and refresh.
@@ -48,17 +48,17 @@ and is consumed by [kova-client](https://github.com/lamiakajal/kova-client).
 
 ## Screenshots
 
-| Home (light)                  | Home (dark)                  |
-| ----------------------------- | ---------------------------- |
-| _Screenshot coming soon_      | _Screenshot coming soon_     |
+| Home (light)             | Home (dark)              |
+| ------------------------ | ------------------------ |
+| _Screenshot coming soon_ | _Screenshot coming soon_ |
 
-| Listing details               | Checkout and receipt         |
-| ----------------------------- | ---------------------------- |
-| _Screenshot coming soon_      | _Screenshot coming soon_     |
+| Listing details          | Checkout and receipt     |
+| ------------------------ | ------------------------ |
+| _Screenshot coming soon_ | _Screenshot coming soon_ |
 
-| Seller dashboard              | Admin dashboard              |
-| ----------------------------- | ---------------------------- |
-| _Screenshot coming soon_      | _Screenshot coming soon_     |
+| Seller dashboard         | Admin dashboard          |
+| ------------------------ | ------------------------ |
+| _Screenshot coming soon_ | _Screenshot coming soon_ |
 
 <!-- Replace each placeholder with: ![Alt text](docs/screenshots/file-name.png) -->
 
@@ -121,17 +121,17 @@ curl http://localhost:5000/api/v1/health
 
 Use placeholder values in `.env.example` and keep real secrets out of Git.
 
-| Variable                                     | Required | Description                                    |
-| -------------------------------------------- | -------- | ---------------------------------------------- |
-| `NODE_ENV`                                   | No       | `development`, `test` or `production`          |
-| `PORT`                                       | No       | Port to listen on (default `5000`)             |
-| `CLIENT_URL`                                 | Yes      | Client origin allowed by CORS                  |
-| `MONGODB_URI`                                | Yes      | MongoDB connection string                      |
-| `MONGODB_DB_NAME`                            | No       | Database name (default `kova`)                 |
-| `JWKS_URL`, `JWT_ISSUER`, `JWT_AUDIENCE`     | Yes      | JWT verification settings                      |
-| `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` | Yes      | Stripe credentials (test mode)                 |
-| `GEMINI_API_KEY`, `GEMINI_MODEL`             | Yes      | Google Gemini key and optional model name      |
-| `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | Yes | Cloudinary credentials for signed uploads |
+| Variable                                                               | Required | Description                               |
+| ---------------------------------------------------------------------- | -------- | ----------------------------------------- |
+| `NODE_ENV`                                                             | No       | `development`, `test` or `production`     |
+| `PORT`                                                                 | No       | Port to listen on (default `5000`)        |
+| `CLIENT_URL`                                                           | Yes      | Client origin allowed by CORS             |
+| `MONGODB_URI`                                                          | Yes      | MongoDB connection string                 |
+| `MONGODB_DB_NAME`                                                      | No       | Database name (default `kova`)            |
+| `JWKS_URL`, `JWT_ISSUER`, `JWT_AUDIENCE`                               | Yes      | JWT verification settings                 |
+| `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`                           | Yes      | Stripe credentials (test mode)            |
+| `GEMINI_API_KEY`, `GEMINI_MODEL`                                       | Yes      | Google Gemini key and optional model name |
+| `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | Yes      | Cloudinary credentials for signed uploads |
 
 ## Scripts
 
