@@ -288,8 +288,8 @@ Set `GEMINI_API_KEY` and, optionally, `GEMINI_MODEL`.
 ## Testing status
 
 - Automated tests (85) run with `npm test` and pass
-- Type check and lint pass in CI
-- Payments, webhooks and all three roles were checked manually on the deployed site
+- Type check, lint and format checks pass in GitHub Actions on `main`
+- Manually verified against the live production deployment: authentication and role access, Cloudinary signed uploads, admin and seller analytics, Stripe Checkout with the signed webhook (orders become `Confirmed` and `Paid`), and the Gemini concierge returning real listings
 
 ## Development approach
 
