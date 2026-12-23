@@ -98,6 +98,22 @@ Gemini concierge with tool calling.
 - Contact form with a honeypot and rate limit, plus an admin inbox
 - Strict input validation with Zod and consistent error responses
 
+## Order lifecycle
+
+<p align="center">
+  <img src="docs/media/order-flow.svg" alt="Order lifecycle from pending to reviewed" width="100%" />
+</p>
+
+Payment status is tracked separately from order status. The amount is always read from the database, a webhook
+is verified with its signature before an order becomes `Confirmed`, and a second payment for the same order is
+rejected.
+
+## Data model
+
+<p align="center">
+  <img src="docs/media/data-model.svg" alt="Kova data model with nine MongoDB collections" width="100%" />
+</p>
+
 ## Tech stack
 
 | Area       | Technology                                       |

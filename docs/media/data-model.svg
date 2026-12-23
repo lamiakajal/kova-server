@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" role="img" aria-label="Kova data model with nine MongoDB collections">
+  <style>
+    text { font-family: Inter, 'Segoe UI', Arial, sans-serif; }
+    .n { font-size: 16px; font-weight: 700; fill: #faf7f2; }
+    .f { font-size: 12.5px; fill: #261c18; }
+    .l { font-size: 12px; fill: #6b5b53; }
+  </style>
+  <rect width="1200" height="560" rx="24" fill="#faf7f2" />
+  <g>
+    <!-- users -->
+    <rect x="30" y="70" width="220" height="145" rx="14" fill="#fff" stroke="#e6dbd0" /><rect x="30" y="70" width="220" height="34" rx="14" fill="#261c18" /><rect x="30" y="90" width="220" height="14" fill="#261c18" />
+    <text x="46" y="93" class="n">users</text>
+    <text x="46" y="128" class="f">role: admin, user, seller</text><text x="46" y="148" class="f">sellerStatus, isBanned</text><text x="46" y="168" class="f">businessName, image</text><text x="46" y="188" class="f">wishlist[ ] of listing ids</text>
+    <!-- categories -->
+    <rect x="330" y="40" width="250" height="100" rx="14" fill="#fff" stroke="#e6dbd0" /><rect x="330" y="40" width="250" height="34" rx="14" fill="#c45c3e" /><rect x="330" y="60" width="250" height="14" fill="#c45c3e" />
+    <text x="346" y="63" class="n">categories</text><text x="346" y="98" class="f">name, slug, image</text><text x="346" y="118" class="f">isActive</text>
+    <!-- listings -->
+    <rect x="330" y="150" width="250" height="150" rx="14" fill="#fff" stroke="#e6dbd0" /><rect x="330" y="150" width="250" height="34" rx="14" fill="#261c18" /><rect x="330" y="170" width="250" height="14" fill="#261c18" />
+    <text x="346" y="173" class="n">listings</text><text x="346" y="208" class="f">sellerId, categoryId</text><text x="346" y="228" class="f">price, condition, images[ ]</text><text x="346" y="248" class="f">status: pending, approved ...</text><text x="346" y="268" class="f">isFeatured, views</text>
+    <!-- sellerApplications -->
+    <rect x="330" y="330" width="250" height="100" rx="14" fill="#fff" stroke="#e6dbd0" /><rect x="330" y="330" width="250" height="34" rx="14" fill="#c45c3e" /><rect x="330" y="350" width="250" height="14" fill="#c45c3e" />
+    <text x="346" y="353" class="n">sellerApplications</text><text x="346" y="388" class="f">userId, businessName</text><text x="346" y="408" class="f">status, reviewedBy</text>
+    <!-- notifications -->
+    <rect x="330" y="450" width="250" height="80" rx="14" fill="#fff" stroke="#e6dbd0" /><rect x="330" y="450" width="250" height="34" rx="14" fill="#c45c3e" /><rect x="330" y="470" width="250" height="14" fill="#c45c3e" />
+    <text x="346" y="473" class="n">notifications</text><text x="346" y="508" class="f">userId, type, message, read</text>
+    <!-- orders -->
+    <rect x="670" y="40" width="230" height="225" rx="14" fill="#fff" stroke="#e6dbd0" /><rect x="670" y="40" width="230" height="34" rx="14" fill="#261c18" /><rect x="670" y="60" width="230" height="14" fill="#261c18" />
+    <text x="686" y="63" class="n">orders</text><text x="686" y="98" class="f">buyerId, sellerId, listingId</text><text x="686" y="118" class="f">amount, shippingAddress</text><text x="686" y="138" class="f">status: pending ... delivered</text><text x="686" y="158" class="f">paymentStatus</text><text x="686" y="178" class="f">listingSnapshot</text>
+    <!-- payments -->
+    <rect x="670" y="290" width="230" height="110" rx="14" fill="#fff" stroke="#e6dbd0" /><rect x="670" y="290" width="230" height="34" rx="14" fill="#261c18" /><rect x="670" y="310" width="230" height="14" fill="#261c18" />
+    <text x="686" y="313" class="n">payments</text><text x="686" y="348" class="f">orderId, transactionId (unique)</text><text x="686" y="368" class="f">amount, method, status</text><text x="686" y="388" class="f">gatewayResponse</text>
+    <!-- reviews -->
+    <rect x="940" y="110" width="230" height="110" rx="14" fill="#fff" stroke="#e6dbd0" /><rect x="940" y="110" width="230" height="34" rx="14" fill="#261c18" /><rect x="940" y="130" width="230" height="14" fill="#261c18" />
+    <text x="956" y="133" class="n">reviews</text><text x="956" y="168" class="f">orderId (unique), reviewerId</text><text x="956" y="188" class="f">sellerId, listingId</text><text x="956" y="208" class="f">rating 1 to 5, comment</text>
+    <!-- contactMessages -->
+    <rect x="940" y="290" width="230" height="90" rx="14" fill="#fff" stroke="#e6dbd0" /><rect x="940" y="290" width="230" height="34" rx="14" fill="#c45c3e" /><rect x="940" y="310" width="230" height="14" fill="#c45c3e" />
+    <text x="956" y="313" class="n">contactMessages</text><text x="956" y="348" class="f">name, email, message</text><text x="956" y="366" class="f">isRead</text>
+  </g>
+  <text x="600" y="548" text-anchor="middle" class="l">Dark headers: core marketplace data. Terracotta headers: supporting workflows. Fields ending in Id reference another collection.</text>
+</svg>
