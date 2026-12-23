@@ -41,6 +41,15 @@ export const listOrdersQuerySchema = z.object({
 export const adminOrdersQuerySchema = listOrdersQuerySchema.extend({
   paymentStatus: z.enum(paymentStatuses).optional(),
   search: z.string().trim().max(100).optional(),
+  // Inclusive date range on the order date, as YYYY-MM-DD.
+  from: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, 'Use the format YYYY-MM-DD')
+    .optional(),
+  to: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, 'Use the format YYYY-MM-DD')
+    .optional(),
 });
 
 export const refundSchema = z.object({

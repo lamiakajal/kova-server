@@ -18,6 +18,17 @@ describe('buildListingFilter', () => {
     assert.deepEqual(filter.status, { $in: ['approved', 'active'] });
   });
 
+  it('limits results to one seller when asked', () => {
+    const seller = new ObjectId().toString();
+    const filter = buildListingFilter({ ...empty, seller });
+    assert.equal(String(filter.sellerId), seller);
+    assert.equal(buildListingFilter(empty).sellerId, undefined);
+  });
+
+  it('rejects an invalid seller id in the query string', () => {
+    assert.equal(listListingsQuerySchema.safeParse({ seller: 'nope' }).success, false);
+  });
+
   it('applies price range operators', () => {
     const filter = buildListingFilter({ ...empty, minPrice: 50, maxPrice: 200 });
     assert.deepEqual(filter.price, { $gte: 50, $lte: 200 });

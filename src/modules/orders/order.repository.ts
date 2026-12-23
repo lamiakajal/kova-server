@@ -132,22 +132,44 @@ export function findSellerOrders(
   return paginate(match, o.page, o.limit);
 }
 
-export function findAdminOrders(o: {
+export async function findAdminOrders(o: {
   status?: OrderStatus;
   paymentStatus?: PaymentStatus;
   search?: string;
+  from?: string;
+  to?: string;
   page: number;
   limit: number;
 }) {
   const match: Filter<Document> = {};
   if (o.status) match.status = o.status;
   if (o.paymentStatus) match.paymentStatus = o.paymentStatus;
+
+  if (o.from || o.to) {
+    match.createdAt = {
+      ...(o.from && { $gte: new Date(`${o.from}T00:00:00.000Z`) }),
+      ...(o.to && { $lte: new Date(`${o.to}T23:59:59.999Z`) }),
+    };
+  }
+
   if (o.search) {
     const pattern = new RegExp(escapeRegex(o.search), 'i');
     const or: Filter<Document>[] = [{ 'listingSnapshot.title': pattern }];
     if (/^[a-f\d]{24}$/i.test(o.search)) or.push({ _id: new ObjectId(o.search) });
+
+    // Also match the buyer or the seller by name or email.
+    const people = await getDatabase()
+      .collection('users')
+      .find({ $or: [{ name: pattern }, { email: pattern }] }, { projection: { _id: 1 } })
+      .limit(50)
+      .toArray();
+    if (people.length > 0) {
+      const ids = people.map((person) => person._id);
+      or.push({ buyerId: { $in: ids } }, { sellerId: { $in: ids } });
+    }
     match.$or = or;
   }
+
   return paginate(match, o.page, o.limit);
 }
 

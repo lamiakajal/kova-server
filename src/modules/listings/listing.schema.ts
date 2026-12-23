@@ -23,6 +23,11 @@ export const listListingsQuerySchema = z
     search: optionalText,
     category: optionalText,
     location: optionalText,
+    // A seller's id, used by the public seller profile page.
+    seller: z
+      .string()
+      .regex(/^[a-f\d]{24}$/i, 'Invalid seller')
+      .optional(),
     minPrice: optionalPrice,
     maxPrice: optionalPrice,
     // Comma separated list, e.g. `used,like-new`

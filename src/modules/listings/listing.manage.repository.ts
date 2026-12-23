@@ -172,12 +172,14 @@ export async function deleteListing(
 export function adminFindListings(options: {
   status?: string;
   search?: string;
+  sellerId?: string;
   sort: 'newest' | 'oldest' | 'price_asc' | 'price_desc';
   page: number;
   limit: number;
 }) {
   const match: Filter<Document> = { status: { $ne: 'removed' } };
   if (options.status) match.status = options.status;
+  if (options.sellerId) match.sellerId = new ObjectId(options.sellerId);
   if (options.search) {
     const pattern = new RegExp(escapeRegex(options.search), 'i');
     match.$or = [{ title: pattern }, { description: pattern }];

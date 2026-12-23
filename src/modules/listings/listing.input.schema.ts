@@ -52,6 +52,10 @@ export const sellerListingsQuerySchema = z.object({
 export const adminListingsQuerySchema = z.object({
   status: z.enum(['pending', 'approved', 'rejected', 'sold', 'active']).optional(),
   search: z.string().trim().max(100).optional(),
+  sellerId: z
+    .string()
+    .regex(/^[a-f\d]{24}$/i, 'Invalid seller')
+    .optional(),
   sort: z.enum(['newest', 'oldest', 'price_asc', 'price_desc']).default('newest'),
   page: z.coerce.number().int().min(1).default(1),
   limit: z.coerce.number().int().min(1).max(50).default(12),
