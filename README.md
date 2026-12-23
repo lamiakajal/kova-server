@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/media/banner.svg" alt="Kova: pre-owned, perfectly placed" width="100%" />
+<img src="docs/media/banner.jpg" alt="Kova: pre-owned, perfectly placed" width="100%" />
 
 # Kova Server
 
