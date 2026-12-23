@@ -1,4 +1,4 @@
-import type { Filter, ObjectId } from 'mongodb';
+import { ObjectId, type Filter } from 'mongodb';
 import type { ListListingsQuery, ListingSort } from './listing.schema.js';
 import { PUBLIC_LISTING_STATUSES, type ListingDocument } from './listing.types.js';
 
@@ -17,7 +17,10 @@ interface FilterOptions {
  * Only publicly visible listings are ever matched.
  */
 export function buildListingFilter(
-  query: Pick<ListListingsQuery, 'search' | 'location' | 'minPrice' | 'maxPrice' | 'condition'>,
+  query: Pick<
+    ListListingsQuery,
+    'search' | 'location' | 'minPrice' | 'maxPrice' | 'condition' | 'seller'
+  >,
   { categoryId }: FilterOptions = {},
 ): Filter<ListingDocument> {
   const filter: Filter<ListingDocument> = {
@@ -35,6 +38,7 @@ export function buildListingFilter(
   }
 
   if (categoryId) filter.categoryId = categoryId;
+  if (query.seller) filter.sellerId = new ObjectId(query.seller);
 
   if (query.location) {
     filter.location = new RegExp(escapeRegex(query.location), 'i');

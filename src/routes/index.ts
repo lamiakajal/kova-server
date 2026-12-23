@@ -27,6 +27,7 @@ import {
   adminTransactionRouter,
   paymentHistoryRouter,
 } from '../modules/payments/payment.history.js';
+import { sellerRouter } from '../modules/sellers/seller.routes.js';
 import { uploadRouter } from '../modules/uploads/upload.routes.js';
 import { wishlistRouter } from '../modules/wishlist/wishlist.routes.js';
 
@@ -37,6 +38,7 @@ apiRouter.use('/auth', authRouter);
 apiRouter.use('/categories', categoryRouter);
 apiRouter.use('/listings', listingRouter);
 apiRouter.use('/uploads', uploadRouter);
+apiRouter.use('/sellers', sellerRouter);
 apiRouter.use('/notifications', notificationRouter);
 apiRouter.use('/seller-applications', sellerApplicationRouter);
 apiRouter.use('/seller/listings', sellerListingRouter);
