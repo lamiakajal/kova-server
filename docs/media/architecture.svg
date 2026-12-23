@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" role="img" aria-label="Kova architecture: browser, Next.js client, Express API and MongoDB Atlas, with Stripe, Cloudinary and Gemini">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10z" fill="#b4502f" />
+    </marker>
+  </defs>
+  <rect width="1200" height="520" rx="24" fill="#faf7f2" />
+  <g font-family="Inter, 'Segoe UI', Arial, sans-serif">
+    <!-- browser -->
+    <rect x="40" y="200" width="170" height="110" rx="18" fill="#fff" stroke="#e8dcd1" stroke-width="2" />
+    <text x="125" y="248" text-anchor="middle" font-size="20" font-weight="700" fill="#261d19">Browser</text>
+    <text x="125" y="276" text-anchor="middle" font-size="14" fill="#74645b">Buyers, sellers, admins</text>
+
+    <!-- client -->
+    <rect x="290" y="150" width="250" height="210" rx="18" fill="#fff" stroke="#c9684b" stroke-width="2.5" />
+    <text x="415" y="192" text-anchor="middle" font-size="22" font-weight="700" fill="#261d19">Next.js client</text>
+    <text x="415" y="216" text-anchor="middle" font-size="14" fill="#74645b">Vercel, Mumbai (bom1)</text>
+    <rect x="316" y="238" width="198" height="46" rx="12" fill="#f6ece7" />
+    <text x="415" y="266" text-anchor="middle" font-size="15" font-weight="600" fill="#261d19">Better Auth sessions</text>
+    <rect x="316" y="296" width="198" height="46" rx="12" fill="#f6ece7" />
+    <text x="415" y="324" text-anchor="middle" font-size="15" font-weight="600" fill="#261d19">JWT and /api/auth/jwks</text>
+
+    <!-- api -->
+    <rect x="640" y="150" width="250" height="210" rx="18" fill="#fff" stroke="#c9684b" stroke-width="2.5" />
+    <text x="765" y="192" text-anchor="middle" font-size="22" font-weight="700" fill="#261d19">Express API</text>
+    <text x="765" y="216" text-anchor="middle" font-size="14" fill="#74645b">Render, Singapore</text>
+    <rect x="666" y="238" width="198" height="46" rx="12" fill="#f6ece7" />
+    <text x="765" y="266" text-anchor="middle" font-size="15" font-weight="600" fill="#261d19">JWT and role checks</text>
+    <rect x="666" y="296" width="198" height="46" rx="12" fill="#f6ece7" />
+    <text x="765" y="324" text-anchor="middle" font-size="15" font-weight="600" fill="#261d19">Zod validation, rate limits</text>
+
+    <!-- mongo -->
+    <rect x="990" y="200" width="170" height="110" rx="18" fill="#261d19" />
+    <text x="1075" y="248" text-anchor="middle" font-size="20" font-weight="700" fill="#faf7f2">MongoDB Atlas</text>
+    <text x="1075" y="276" text-anchor="middle" font-size="14" fill="#ebc9b9">Mumbai (ap-south-1)</text>
+
+    <!-- external services -->
+    <rect x="640" y="410" width="110" height="64" rx="14" fill="#fff" stroke="#e8dcd1" stroke-width="2" />
+    <text x="695" y="448" text-anchor="middle" font-size="16" font-weight="700" fill="#261d19">Stripe</text>
+    <rect x="770" y="410" width="120" height="64" rx="14" fill="#fff" stroke="#e8dcd1" stroke-width="2" />
+    <text x="830" y="448" text-anchor="middle" font-size="16" font-weight="700" fill="#261d19">Cloudinary</text>
+    <rect x="640" y="36" width="250" height="64" rx="14" fill="#fff" stroke="#e8dcd1" stroke-width="2" />
+    <text x="765" y="74" text-anchor="middle" font-size="16" font-weight="700" fill="#261d19">Google Gemini (concierge)</text>
+
+    <!-- arrows -->
+    <g stroke="#b4502f" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+      <path d="M212 255H286" />
+      <path d="M542 255H636" />
+      <path d="M892 255H986" />
+      <path d="M720 362V406" />
+      <path d="M810 362V406" />
+      <path d="M765 148V104" />
+      <path d="M415 362V500H1075V314" stroke-dasharray="7 6" />
+    </g>
+    <g font-size="13" fill="#74645b" text-anchor="middle">
+      <text x="249" y="244">HTTPS</text>
+      <text x="589" y="244">Bearer JWT</text>
+      <text x="939" y="244">Driver</text>
+      <text x="745" y="492">Better Auth adapter (users, sessions)</text>
+    </g>
+  </g>
+</svg>
