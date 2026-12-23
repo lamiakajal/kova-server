@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380" role="img" aria-label="Order lifecycle from payment to review">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#b4502f" /></marker>
+  </defs>
+  <style>
+    text { font-family: Inter, 'Segoe UI', Arial, sans-serif; }
+    .b { font-size: 17px; font-weight: 700; fill: #261c18; }
+    .s { font-size: 13px; fill: #6b5b53; }
+  </style>
+  <rect width="1200" height="380" rx="24" fill="#faf7f2" />
+  <g stroke="#e6dbd0" stroke-width="2" fill="#fff">
+    <rect x="30" y="70" width="190" height="96" rx="16" /><rect x="260" y="70" width="190" height="96" rx="16" />
+    <rect x="490" y="70" width="190" height="96" rx="16" /><rect x="720" y="70" width="190" height="96" rx="16" />
+    <rect x="950" y="70" width="220" height="96" rx="16" />
+  </g>
+  <g text-anchor="middle">
+    <text x="125" y="108" class="b">Pending</text><text x="125" y="132" class="s">Buyer starts checkout</text><text x="125" y="150" class="s">Stripe session created</text>
+    <text x="355" y="108" class="b">Confirmed</text><text x="355" y="132" class="s">Webhook verified on server</text><text x="355" y="150" class="s">Payment is Paid</text>
+    <text x="585" y="108" class="b">Shipped</text><text x="585" y="132" class="s">Seller marks the order</text><text x="585" y="150" class="s">Buyer is notified</text>
+    <text x="815" y="108" class="b">Delivered</text><text x="815" y="132" class="s">Buyer confirms receipt</text><text x="815" y="150" class="s">Receipt is printable</text>
+    <text x="1060" y="108" class="b">Reviewed</text><text x="1060" y="132" class="s">One review per order</text><text x="1060" y="150" class="s">Feeds the seller rating</text>
+  </g>
+  <g stroke="#b4502f" stroke-width="2.5" fill="none" marker-end="url(#a)">
+    <path d="M222 118H256" /><path d="M452 118H486" /><path d="M682 118H716" /><path d="M912 118H946" />
+  </g>
+  <g stroke="#e6dbd0" stroke-width="2" fill="#f6ece7">
+    <rect x="260" y="236" width="190" height="80" rx="16" /><rect x="490" y="236" width="190" height="80" rx="16" />
+  </g>
+  <g text-anchor="middle">
+    <text x="355" y="270" class="b">Cancelled</text><text x="355" y="294" class="s">Before it ships</text>
+    <text x="585" y="270" class="b">Refunded</text><text x="585" y="294" class="s">Admin action, via Stripe</text>
+  </g>
+  <g stroke="#b4502f" stroke-width="2" stroke-dasharray="6 5" fill="none" marker-end="url(#a)">
+    <path d="M355 168V232" /><path d="M585 168V232" />
+  </g>
+  <text x="40" y="50" class="s">ORDER LIFECYCLE</text>
+  <text x="40" y="350" class="s">Payment status is tracked separately: unpaid, paid, failed or refunded. Amounts always come from the database.</text>
+</svg>
